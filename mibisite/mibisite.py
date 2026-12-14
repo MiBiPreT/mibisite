@@ -15,6 +15,8 @@ class Mibisite:
         """Initialize SiteProperties object."""
         self.name: str = name
         self.crs = "EPSG:4326"
+        self.perimeter = None
+        self.landmarks = None
 
         if perimeter_shapefile:
             self.perimeter = gpd.read_file(perimeter_shapefile).set_crs(crs=self.crs)
@@ -58,13 +60,15 @@ class Mibisite:
         """Show the map of your fieldsite with several optional layers of information."""
         fig, ax = plt.subplots(figsize=(15, 12))
         ax.set_title(self.name + " fieldsite", fontsize=20)
-        self.perimeter.boundary.plot(ax=ax, color="green")
-        self.landmarks.boundary.plot(ax=ax, color="gray")
+        if isinstance(self.perimeter , GeoDataFrame):
+                self.perimeter.boundary.plot(ax=ax, color="green")
+        if isinstance(self.landmarks, GeoDataFrame):
+                self.landmarks.boundary.plot(ax=ax, color="gray")
         self.locations.plot(ax=ax, column="Subtype")
 
         points = self.locations['geometry']
         labels = self.locations['Name']
-        for point, label in zip(points,labels):
+        for point, label in zip(points, labels):
             xy = point.coords[0]
             ax.text(xy[0], xy[1], label)
 
