@@ -1031,8 +1031,7 @@ activated virtual environment with the development tools installed.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>config<span class="w"> </span>--local<span class="w"> </span>core.hooksPath<span class="w"> </span>.githooks
 </code></pre></div>
 <h2 id="cleaning-notebooks">Cleaning notebooks</h2>
-<p>The linter tests now also check that the example notebooks are &ldquo;clean&rdquo;. This means they do not contain the output and execution metadata that
-Jupyter adds when you execute them. Removing this reduces the size and noisiness of the diffs and consequently makes reviewing changes easier.</p>
+<p>Before committing your changes please check whether the example notebooks are &ldquo;clean&rdquo;. This means they do not contain the output and execution metadata that Jupyter adds when you execute them. Removing this reduces the size and noisiness of the diffs and consequently makes reviewing changes easier.</p>
 <p>To clean the notebooks locally before each commit, you can use the <code>nb-clean</code> tool, which is listed as one of the <code>[dev]</code> dependencies of the project. They are installable
 with:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python -m pip install .[dev]
