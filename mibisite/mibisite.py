@@ -45,10 +45,10 @@ class Mibisite:
         }
         df_new = GeoDataFrame(
             well_dict,
-            geometry="coordinates",
+            geometry="Coordinates",
             crs=self.crs,
         )
-        self.locations = pd.concat(self.locations, df_new)
+        self.locations = pd.concat([self.locations, df_new])
 
     def create_perimeter_from_wells(self, margin, direction):
         """Create perimeter by creating a bounding box around loaded well location."""

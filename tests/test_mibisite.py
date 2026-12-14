@@ -19,38 +19,36 @@ def test_site_with_perimeter():
     return Mibisite("Test Site",perimeter_file, landmarks_file)
 
 
-def test_site_creation(test_site):
+def test_site_creation(test_site: Mibisite):
     """Test creation of Mibisite object."""
     name = "My Site"
     test_site.name = name
     assert test_site.name == name
 
-def test_perimeter_loading(test_site_with_perimeter):
+def test_perimeter_loading(test_site_with_perimeter: Mibisite):
     assert isinstance(test_site_with_perimeter.perimeter, GeoDataFrame)
     assert isinstance(test_site_with_perimeter.landmarks, GeoDataFrame)
 
 
-def test_show_map_without_perimeter(test_site):
+def test_show_map_without_perimeter(test_site: Mibisite):
     """Test map plotting without perimeter raises an attribution error."""
     with pytest.raises(AttributeError):
         test_site.show_map()
 
-def test_load_wells(test_site):
-    test_site.load_wells("./tests/data/wells.csv")
+def test_load_locations(test_site: Mibisite):
+    test_site.load_locations("./tests/data/wells.csv")
 
 @pytest.mark.parametrize(
-        "type, expected_obs_shape, expected_pump_shape",
+        "ltype, lsubtype, expected_shape",
         [
-            pytest.param("observation", (3,3),(0,3)),
-            pytest.param("pumping", (0,3), (3,3)),
+            pytest.param("observation", "array", (3,4)),
+            pytest.param("pump", "injection", (3,4)),
         ]
         )
-def test_add_well(test_site, type, expected_obs_shape, expected_pump_shape):
+def test_add_location(test_site: Mibisite, ltype, lsubtype, expected_shape):
     for name in ["well1", "well2", "well3"]:
         coordinates = (52.35571439098452, 4.955805663793695)
-        test_site.add_well(name, coordinates, type)
+        test_site.add_location(name, coordinates, ltype, lsubtype)
 
-    assert test_site.observation_wells.shape == expected_obs_shape
-    assert test_site.pumping_wells.shape == expected_pump_shape
-
+    assert test_site.locations.shape == expected_shape
 
