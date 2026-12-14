@@ -1,10 +1,10 @@
 """Documentation about the mibisite module."""
 
+import warnings
 import contextily as cx
 import geopandas as gpd
 import matplotlib.pyplot as plt
 import pandas as pd
-import warnings
 from geopandas import GeoDataFrame
 from shapely import Point
 
