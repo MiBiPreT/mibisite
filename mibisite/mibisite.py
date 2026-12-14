@@ -11,10 +11,10 @@ from shapely import Point
 class Mibisite:
     """Class that holds can contain all data and models for a Mibipret (field/experimental) site."""
 
-    def __init__(self, name: str, perimeter_shapefile: str = None, landmarks_shapefile: str = None):
+    def __init__(self, name: str, perimeter_shapefile: str = None, landmarks_shapefile: str = None, crs: str = "EPSG:4326"):
         """Initialize SiteProperties object."""
         self.name: str = name
-        self.crs = "EPSG:4326"
+        self.crs = crs
         self.perimeter = None
         self.landmarks = None
 
