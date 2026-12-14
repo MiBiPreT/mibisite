@@ -32,11 +32,13 @@ class Mibisite:
     def load_locations(self, locations_filename):
         """Load wells data from a csv file into the Mibisite object."""
         locations_df = gpd.read_file(locations_filename)
-        self.locations = GeoDataFrame(
-            locations_df,
-            geometry = gpd.points_from_xy(locations_df.Longitude, locations_df.Latitude),
-            crs=self.crs
-            ).drop(["Longitude", "Latitude"], axis=1).rename_geometry("Coordinates")
+        self.locations = (
+            GeoDataFrame(
+                locations_df, geometry = gpd.points_from_xy(locations_df.Longitude, locations_df.Latitude), crs=self.crs
+            )
+            .drop(["Longitude", "Latitude"], axis=1)
+            .rename_geometry("Coordinates")
+        )
 
     def add_location(self, name: str, coordinates: tuple, type: str, subtype: str):
         """Add a well to your Mibisite object."""
@@ -62,14 +64,14 @@ class Mibisite:
         """Show the map of your fieldsite with several optional layers of information."""
         fig, ax = plt.subplots(figsize=(15, 12))
         ax.set_title(self.name + " fieldsite", fontsize=20)
-        if isinstance(self.perimeter , GeoDataFrame):
-                self.perimeter.boundary.plot(ax=ax, color="green")
+        if isinstance(self.perimeter, GeoDataFrame):
+            self.perimeter.boundary.plot(ax=ax, color="green")
         if isinstance(self.landmarks, GeoDataFrame):
-                self.landmarks.boundary.plot(ax=ax, color="gray")
+            self.landmarks.boundary.plot(ax=ax, color="gray")
         self.locations.plot(ax=ax, column="Subtype")
 
-        points = self.locations['Coordinates']
-        labels = self.locations['Name']
+        points = self.locations["Coordinates"]
+        labels = self.locations["Name"]
         for point, label in zip(points, labels):
             xy = point.coords[0]
             ax.text(xy[0], xy[1], label)
