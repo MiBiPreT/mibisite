@@ -33,8 +33,10 @@ class Mibisite:
         """Load wells data from a csv file into the Mibisite object."""
         locations_df = gpd.read_file(locations_filename)
         self.locations = GeoDataFrame(
-            locations_df, geometry=gpd.points_from_xy(locations_df.Longitude, locations_df.Latitude), crs=self.crs
-        ).drop(["Longitude", "Latitude"], axis=1)
+            locations_df,
+            geometry = gpd.points_from_xy(locations_df.Longitude, locations_df.Latitude),
+            crs=self.crs
+            ).drop(["Longitude", "Latitude"], axis=1).rename_geometry("Coordinates")
 
     def add_location(self, name: str, coordinates: tuple, type: str, subtype: str):
         """Add a well to your Mibisite object."""
@@ -50,7 +52,7 @@ class Mibisite:
             geometry="Coordinates",
             crs=self.crs,
         )
-        self.locations = pd.concat([self.locations, df_new])
+        self.locations = pd.concat([self.locations, df_new], ignore_index=True)
 
     def create_perimeter_from_wells(self, margin, direction):
         """Create perimeter by creating a bounding box around loaded well location."""
@@ -66,7 +68,7 @@ class Mibisite:
                 self.landmarks.boundary.plot(ax=ax, color="gray")
         self.locations.plot(ax=ax, column="Subtype")
 
-        points = self.locations['geometry']
+        points = self.locations['Coordinates']
         labels = self.locations['Name']
         for point, label in zip(points, labels):
             xy = point.coords[0]
