@@ -21,9 +21,9 @@ class Mibisite:
         self.landmarks = None
 
         if perimeter_shapefile:
-            self.perimeter = gpd.read_file(perimeter_shapefile).set_crs(crs=self.crs)
+            self.perimeter = gpd.read_file(perimeter_shapefile).to_crs(crs=self.crs)
         if landmarks_shapefile:
-            self.landmarks = gpd.read_file(landmarks_shapefile).set_crs(crs=self.crs)
+            self.landmarks = gpd.read_file(landmarks_shapefile).to_crs(crs=self.crs)
 
         self.locations = GeoDataFrame(
             columns=["Name", "Coordinates", "Type", "Subtype"],
@@ -42,14 +42,14 @@ class Mibisite:
             .rename_geometry("Coordinates")
         )
 
-    def add_location(self, name: str, coordinates: tuple, type: str, subtype: str, crs: str = None):
+    def add_location(self, name: str, coordinates: tuple, ltype: str, lsubtype: str, crs: str = None):
         """Add a well to your Mibisite object."""
         coordinates = Point(coordinates[0], coordinates[1])
         well_dict = {
             "Name": [name],
             "Coordinates": [coordinates],
-            "Type": [type],
-            "Subtype": [subtype],
+            "Type": [ltype],
+            "Subtype": [lsubtype],
         }
         if not crs:
             crs = self.crs

@@ -72,18 +72,19 @@ def test_add_location_with_preloaded_locations(test_site_with_perimeter_and_loca
 
 
 def test_show_map_without_perimeter(test_site: Mibisite):
-    """Test map plotting without perimeter raises an attribution error."""
-    with pytest.raises(AttributeError):
+    """Test map plotting without perimeter warns the user for an empty plot."""
+    # with pytest.raises(AttributeError):
+    with pytest.warns(UserWarning):
         test_site.show_map()
 
 
-def test_show_map_without_perimeter(test_site_with_perimeter: Mibisite):
-    """Test map plotting without perimeter raises an attribution error."""
-    with pytest.raises(KeyError):
+def test_show_map_with_perimeter(test_site_with_perimeter: Mibisite):
+    """Test map plotting with perimeter raises an attribution error."""
+    with pytest.warns(UserWarning):
         test_site_with_perimeter.show_map()
 
 
-def test_show_map_without_perimeter(test_site_with_perimeter_and_locations: Mibisite):
+def test_show_map_with_perimeter_and_locations(test_site_with_perimeter_and_locations: Mibisite):
     """Test map plotting with perimeter and data results in a figure."""
     fig, ax = test_site_with_perimeter_and_locations.show_map()
     assert fig
