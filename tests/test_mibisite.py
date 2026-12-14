@@ -19,6 +19,14 @@ def test_site_with_perimeter():
     return Mibisite("Test Site",perimeter_file, landmarks_file)
 
 
+@pytest.fixture
+def test_site_with_perimeter_and_locations():
+    perimeter_file = "./tests/data/perimeter/Perimeter.shp"
+    landmarks_file = "./tests/data/landmarks/Landmarks.shp"
+    test_site = Mibisite("Test Site",perimeter_file, landmarks_file)
+    test_site.load_locations("./tests/data/wells.csv")
+    return test_site
+
 def test_site_creation(test_site: Mibisite):
     """Test creation of Mibisite object."""
     name = "My Site"
@@ -28,12 +36,6 @@ def test_site_creation(test_site: Mibisite):
 def test_perimeter_loading(test_site_with_perimeter: Mibisite):
     assert isinstance(test_site_with_perimeter.perimeter, GeoDataFrame)
     assert isinstance(test_site_with_perimeter.landmarks, GeoDataFrame)
-
-
-def test_show_map_without_perimeter(test_site: Mibisite):
-    """Test map plotting without perimeter raises an attribution error."""
-    with pytest.raises(AttributeError):
-        test_site.show_map()
 
 def test_load_locations(test_site: Mibisite):
     test_site.load_locations("./tests/data/wells.csv")
@@ -52,3 +54,18 @@ def test_add_location(test_site: Mibisite, ltype, lsubtype, expected_shape):
 
     assert test_site.locations.shape == expected_shape
 
+def test_show_map_without_perimeter(test_site: Mibisite):
+    """Test map plotting without perimeter raises an attribution error."""
+    with pytest.raises(AttributeError):
+        test_site.show_map()
+
+def test_show_map_without_perimeter(test_site_with_perimeter: Mibisite):
+    """Test map plotting without perimeter raises an attribution error."""
+    with pytest.raises(KeyError):
+        test_site_with_perimeter.show_map()
+
+def test_show_map_without_perimeter(test_site_with_perimeter_and_locations: Mibisite):
+    """Test map plotting with perimeter and data results in a figure."""
+    fig, ax = test_site_with_perimeter_and_locations.show_map()
+    assert fig
+    assert ax

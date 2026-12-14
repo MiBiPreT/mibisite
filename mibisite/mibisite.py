@@ -56,7 +56,7 @@ class Mibisite:
 
     def show_map(self):
         """Show the map of your fieldsite with several optional layers of information."""
-        _, ax = plt.subplots(figsize=(15, 12))
+        fig, ax = plt.subplots(figsize=(15, 12))
         ax.set_title(self.name + " fieldsite", fontsize=20)
         self.perimeter.boundary.plot(ax=ax, color="green")
         self.landmarks.boundary.plot(ax=ax, color="gray")
@@ -64,8 +64,10 @@ class Mibisite:
 
         points = self.locations['geometry']
         labels = self.locations['Name']
-        for p, l in zip(points,labels):
-            xy = p.coords[0]
-            ax.text(xy[0], xy[1], l)
+        for point, label in zip(points,labels):
+            xy = point.coords[0]
+            ax.text(xy[0], xy[1], label)
 
         cx.add_basemap(ax, alpha=0.5, crs=self.crs)
+
+        return fig, ax
