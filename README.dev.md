@@ -83,8 +83,7 @@ git config --local core.hooksPath .githooks
 
 ## Cleaning notebooks
 
-The linter tests now also check that the example notebooks are "clean". This means they do not contain the output and execution metadata that
-Jupyter adds when you execute them. Removing this reduces the size and noisiness of the diffs and consequently makes reviewing changes easier.
+Before committing your changes please check whether the example notebooks are "clean". This means they do not contain the output and execution metadata that Jupyter adds when you execute them. Removing this reduces the size and noisiness of the diffs and consequently makes reviewing changes easier.
 
 To clean the notebooks locally before each commit, you can use the `nb-clean` tool, which is listed as one of the `[dev]` dependencies of the project. They are installable
 with:

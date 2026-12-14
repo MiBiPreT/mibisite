@@ -4,6 +4,7 @@ import contextily as cx
 import geopandas as gpd
 import matplotlib.pyplot as plt
 import pandas as pd
+import warnings
 from geopandas import GeoDataFrame
 from shapely import Point
 
@@ -70,9 +71,12 @@ class Mibisite:
         ax.set_title(self.name + " fieldsite", fontsize=20)
         if isinstance(self.perimeter, GeoDataFrame):
             self.perimeter.boundary.plot(ax=ax, color="green")
+        else:
+            warnings.warn("Your site object does not have a perimeter yet.")
         if isinstance(self.landmarks, GeoDataFrame):
             self.landmarks.boundary.plot(ax=ax, color="gray")
-        self.locations.plot(ax=ax, column="Subtype")
+        if not self.locations.empty:
+            self.locations.plot(ax=ax, column="Subtype")
 
         points = self.locations["Coordinates"]
         labels = self.locations["Name"]

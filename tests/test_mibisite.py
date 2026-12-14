@@ -5,7 +5,9 @@
 import pytest
 from mibisite.mibisite import Mibisite
 from geopandas import GeoDataFrame
+from pathlib import Path
 
+DATA_DIR = Path(__file__).parent / "data"
 
 @pytest.fixture
 def test_site():
@@ -15,17 +17,17 @@ def test_site():
 
 @pytest.fixture
 def test_site_with_perimeter():
-    perimeter_file = "./tests/data/perimeter/Perimeter.shp"
-    landmarks_file = "./tests/data/landmarks/Landmarks.shp"
+    perimeter_file = DATA_DIR / "perimeter/Perimeter.shp"
+    landmarks_file = DATA_DIR / "landmarks/Landmarks.shp"
     return Mibisite("Test Site",perimeter_file, landmarks_file)
 
 
 @pytest.fixture
 def test_site_with_perimeter_and_locations():
-    perimeter_file = "./tests/data/perimeter/Perimeter.shp"
-    landmarks_file = "./tests/data/landmarks/Landmarks.shp"
+    perimeter_file = DATA_DIR / "perimeter/Perimeter.shp"
+    landmarks_file = DATA_DIR / "landmarks/Landmarks.shp"
     test_site = Mibisite("Test Site",perimeter_file, landmarks_file)
-    test_site.load_locations("./tests/data/wells.csv")
+    test_site.load_locations(DATA_DIR / "wells.csv")
     return test_site
 
 
@@ -80,9 +82,9 @@ def test_show_map_without_perimeter(test_site: Mibisite):
 
 def test_show_map_with_perimeter(test_site_with_perimeter: Mibisite):
     """Test map plotting with perimeter raises an attribution error."""
-    with pytest.warns(UserWarning):
-        test_site_with_perimeter.show_map()
-
+    fig, ax = test_site_with_perimeter.show_map()
+    assert fig
+    assert ax
 
 def test_show_map_with_perimeter_and_locations(test_site_with_perimeter_and_locations: Mibisite):
     """Test map plotting with perimeter and data results in a figure."""
