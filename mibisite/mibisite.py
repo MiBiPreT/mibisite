@@ -11,8 +11,9 @@ from shapely import Point
 class Mibisite:
     """Class that holds can contain all data and models for a Mibipret (field/experimental) site."""
 
-    def __init__(self, name: str, perimeter_shapefile: str = None, landmarks_shapefile: str = None,
-                 crs: str = "EPSG:4326"):
+    def __init__(
+        self, name: str, perimeter_shapefile: str = None, landmarks_shapefile: str = None, crs: str = "EPSG:4326"
+    ):
         """Initialize SiteProperties object."""
         self.name: str = name
         self.crs = crs
@@ -35,13 +36,13 @@ class Mibisite:
         locations_df = gpd.read_file(locations_filename)
         self.locations = (
             GeoDataFrame(
-                locations_df, geometry = gpd.points_from_xy(locations_df.Longitude, locations_df.Latitude), crs=self.crs
+                locations_df, geometry=gpd.points_from_xy(locations_df.Longitude, locations_df.Latitude), crs=self.crs
             )
             .drop(["Longitude", "Latitude"], axis=1)
             .rename_geometry("Coordinates")
         )
 
-    def add_location(self, name: str, coordinates: tuple, type: str, subtype: str):
+    def add_location(self, name: str, coordinates: tuple, type: str, subtype: str, crs: str = None):
         """Add a well to your Mibisite object."""
         coordinates = Point(coordinates[0], coordinates[1])
         well_dict = {
@@ -50,10 +51,12 @@ class Mibisite:
             "Type": [type],
             "Subtype": [subtype],
         }
+        if not crs:
+            crs = self.crs
         df_new = GeoDataFrame(
             well_dict,
             geometry="Coordinates",
-            crs=self.crs,
+            crs=crs,
         )
         self.locations = pd.concat([self.locations, df_new], ignore_index=True)
 
