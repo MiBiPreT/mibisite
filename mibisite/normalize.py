@@ -1,4 +1,4 @@
-"""Normalization of contaminant/chemical names """
+"""Normalization of contaminant/chemical names."""
 
 import unicodedata
 
@@ -6,8 +6,8 @@ import unicodedata
 def is_separator(char: str) -> bool:
     """Return True for characters that are ignored when matching names.
 
-       Try to make this handle a wider range of weird possible separators used
-       in the unicode that might be in excel files we receive.
+    Try to make this handle a wider range of weird possible separators used
+    in the unicode that might be in excel files we receive.
     """
     category = unicodedata.category(char)
     return (
@@ -20,10 +20,10 @@ def is_separator(char: str) -> bool:
 
 
 def normalize_name(name: str) -> str:
-    """Return the normalized form of a column or quantity name, to be used internally for
-    looking up/matching names in a database or local registry of recognised names.
+    """Return the normalized form of a column or quantity name.
 
-    This should not be shown to users as an output name.
+    To be used internally for looking up/matching names in a database or local
+    registry of recognised names. This should not be shown to users as an output name.
 
     There are three steps to normalize the name:
 
