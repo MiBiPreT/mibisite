@@ -43,8 +43,8 @@ def test_perimeter_loading(test_site_with_perimeter: Mibisite):
 
 
 def test_load_locations(test_site: Mibisite):
-    test_site.load_locations("./tests/data/wells.csv")
-
+    test_site.load_locations(DATA_DIR / "wells.csv")
+    assert len(test_site.locations) == 15
 
 @pytest.mark.parametrize(
     "ltype, lsubtype, expected_shape",
