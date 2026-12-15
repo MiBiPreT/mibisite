@@ -1,0 +1,16 @@
+Name,Type,Subtype,Longitude,Latitude
+inject1,pump,injection,4.957251,52.35685
+extract5,pump,extraction,4.953152,52.353289
+Pb592,well,rand_obs,4.956326,52.356586
+M54-2,well,rand_obs,4.95675,52.356121
+M9,well,rand_obs,4.957623,52.356417
+M2,well,rand_obs,4.955331,52.35526
+478G/M5-2,well,rand_obs,4.956888,52.354673
+arr1,well,array,4.953333,52.354959
+arr2,well,array,4.953602,52.354711
+arr3,well,array,4.953978,52.354497
+arr4,well,array,4.954378,52.354287
+arr5,well,array,4.954636,52.354095
+arr6,well,array,4.954993,52.35388
+arr7,well,array,4.955393,52.353606
+arr9,well,array,4.95572,52.353395
