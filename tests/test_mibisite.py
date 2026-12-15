@@ -62,7 +62,6 @@ def test_add_location(test_site: Mibisite, ltype, lsubtype, expected_shape):
 
 
 def test_add_location_with_preloaded_locations(test_site_with_perimeter_and_locations: Mibisite):
-    """Test map plotting without perimeter raises an attribution error."""
     name = "extra_test_location"
     coordinates = (4.955805663793695, 52.35571439098452)
     ltype = "pumping"
@@ -80,7 +79,6 @@ def test_show_map_without_perimeter(test_site: Mibisite):
 
 
 def test_show_map_with_perimeter(test_site_with_perimeter: Mibisite):
-    """Test map plotting with perimeter raises an attribution error."""
     fig, ax = test_site_with_perimeter.show_map()
     assert fig
     assert ax
