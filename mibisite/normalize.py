@@ -14,7 +14,7 @@ def is_separator(char: str) -> bool:
         char.isspace()
         or char == "_"
         or category == "Pd"  # dash punctuation: hyphen-minus, hyphen, en dash, em dash, etc.
-        or char == "−" # U+2212 minus sign, another symbol not included in Pd category
+        or char == "−"  # U+2212 minus sign, another symbol not included in Pd category
         or category == "Cf"  # invisible format characters: byte-order mark, zero-width space, etc.
     )
 

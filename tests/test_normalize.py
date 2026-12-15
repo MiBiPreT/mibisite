@@ -91,5 +91,3 @@ def test_normalizing_twice_gives_the_same_result(name):
 def test_non_string_input_raises_type_error(value):
     with pytest.raises(TypeError, match="must be a string"):
         normalize_name(value)
-
-
