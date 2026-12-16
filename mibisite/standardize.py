@@ -78,6 +78,18 @@ def standardize_names(names: Iterable[str], registry: Registry | None = None) ->
 
 
 def style_report(report: pd.DataFrame) -> Styler:
+    """Style a report from `standardize_names` for display in a notebook.
+
+    Rows that may need attention are coloured according to their status. Each formal concept
+    links to its page on identifiers.org.
+
+    Args:
+        report (pd.DataFrame): Report returned by `standardize_names`.
+
+    Returns:
+        Styler: The styled report. Shown as a coloured table in a notebook.
+
+    """
 
     def row_style(row: pd.Series) -> list[str]:
         colour = STATUS_COLOURS.get(row["status"])
