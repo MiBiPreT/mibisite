@@ -30,6 +30,7 @@ dependencies = [
     "shapely",
     "contextily",
     "pyyaml",
+    "jinja2",
 ]
 
 description = "Python package to generate a Mibipret Site object, the first step and central data structure in a Mibipret workflow"

@@ -3,10 +3,21 @@
 from collections import Counter
 from collections.abc import Iterable
 import pandas as pd
+from pandas.io.formats.style import Styler
 from mibisite.chem_registry import Registry
 from mibisite.chem_registry import load_registry
 
 REPORT_COLUMNS = ["input_name", "standard_name", "category", "concept", "status"]
+
+# Resolves identifiers such as CHEBI:16716 or wikidata:Q419882 to their page in the database they come from
+IDENTIFIERS_ORG = "https://identifiers.org/"
+
+# Background colours of report rows by status. Rows with status "standard" are not coloured.
+STATUS_COLOURS = {
+    "modified": "#dbeafe",  # light blue
+    "unrecognized": "#fef3c7",  # light amber
+    "duplicate": "#fee2e2",  # light red
+}
 
 
 def standardize_names(names: Iterable[str], registry: Registry | None = None) -> pd.DataFrame:
@@ -64,3 +75,28 @@ def standardize_names(names: Iterable[str], registry: Registry | None = None) ->
         )
 
     return pd.DataFrame(rows, columns=REPORT_COLUMNS)
+
+
+def style_report(report: pd.DataFrame) -> Styler:
+
+    def row_style(row: pd.Series) -> list[str]:
+        colour = STATUS_COLOURS.get(row["status"])
+
+        style = ""
+        if colour:
+            style = f"background-color: {colour}; color: black"
+
+        # Give every cell in the row the same style
+        return [style] * len(row)
+
+    def concept_link(concept: str) -> str:
+        return f'<a href="{IDENTIFIERS_ORG}{concept}">{concept}</a>'
+
+    return (
+        # Apply the status styling to every row
+        report.style.apply(row_style, axis=1)
+        # Escape any problematic (html-like) characters from all cell values
+        .format(na_rep="", escape="html")
+        # Escape must happen before passing to concept_link so the link itself is unharmed...
+        .format(concept_link, subset=["concept"], na_rep="", escape="html")
+    )
