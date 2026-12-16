@@ -10,7 +10,9 @@ copyright: Copyright &copy; 2026 Robin Richardson, Jaro Camphuijsen
 nav:
   - Home: index.md
   - How to: user.md
-  - Example: examples/basic_use_of_mibisite.ipynb
+  - Examples:
+    - Basic use: examples/basic_use_of_mibisite.ipynb
+    - Standardizing chemical names: examples/standardizing_chemical_names.ipynb
   - Contributing:
     - Contributing: CONTRIBUTING.md
     - Development: README.dev.md
