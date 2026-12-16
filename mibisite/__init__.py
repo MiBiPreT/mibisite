@@ -3,7 +3,7 @@
 import logging
 from mibisite.mibisite import Mibisite
 from mibisite.chem_registry import load_registry
-from mibisite.resolve import resolve_names
+from mibisite.standardize import standardize_names
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
 

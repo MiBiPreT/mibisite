@@ -1,4 +1,4 @@
-"""Resolve names used in data files to the standard names in a chemical registry."""
+"""Standardize names used in data files, using the standard names in a chemical registry."""
 
 from collections import Counter
 from collections.abc import Iterable
@@ -9,27 +9,27 @@ from mibisite.chem_registry import load_registry
 REPORT_COLUMNS = ["input_name", "standard_name", "category", "concept", "status"]
 
 
-def resolve_names(names: Iterable[str], registry: Registry | None = None) -> pd.DataFrame:
-    """Resolve names, such as the column names of a data file, against a registry.
+def standardize_names(names: Iterable[str], registry: Registry | None = None) -> pd.DataFrame:
+    """Standardize names, such as the column names of a data file, using a registry.
 
-    Each resolved name then gets assigned a status:
+    Each name then gets assigned a status:
 
     - ``standard``: the name is already the standard name.
     - ``modified``: the name matched a synonym or a spelling variant of a standard name.
     - ``unrecognized``: the name is not in the registry.
-    - ``duplicate``: two or more names resolve to the same standard name. All such duplicates are flagged since there is not really any safe way to tell which one was meant.
+    - ``duplicate``: two or more names map to the same standard name. All such duplicates are flagged
+      since there is not really any safe way to tell which one was meant.
 
     Returns:
         pd.DataFrame: Report table with one row per input name, columns indicating the
-            read in and resolved terms, and finally the status of that row.
+            read in and standardized terms, and finally the status of that row.
 
     Example:
-        >>> report = resolve_names(["benzene", "CH4", "Sample ID"])
+        >>> report = standardize_names(["benzene", "CH4", "Sample ID"])
         >>> report["status"].tolist()
         ['standard', 'modified', 'unrecognized']
 
     """
-
     # If no registry is passed, load the default
     if registry is None:
         registry = load_registry()
@@ -37,7 +37,7 @@ def resolve_names(names: Iterable[str], registry: Registry | None = None) -> pd.
     names = list(names)
     entries = [registry.lookup(name) for name in names]
 
-    # Count how many input names resolve to each (standard) name.
+    # Count how many input names map to each standard name.
     # This is used to identify duplicates
     counts = Counter(entry.name for entry in entries if entry is not None)
 
