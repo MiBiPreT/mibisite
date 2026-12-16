@@ -1050,10 +1050,32 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#mibisite.standardize.StandardizationReport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StandardizationReport
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#mibisite.standardize.standardize_names" class="md-nav__link">
     <span class="md-ellipsis">
       
         standardize_names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mibisite.standardize.style_report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        style_report
       
     </span>
   </a>
@@ -1379,10 +1401,32 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#mibisite.standardize.StandardizationReport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StandardizationReport
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#mibisite.standardize.standardize_names" class="md-nav__link">
     <span class="md-ellipsis">
       
         standardize_names
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mibisite.standardize.style_report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        style_report
       
     </span>
   </a>
@@ -3203,6 +3247,79 @@ normalize_name(&ldquo;CH₄&rdquo;)
 
 
 
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="mibisite.standardize.StandardizationReport" class="doc doc-heading">
+            <code>StandardizationReport</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pandas.DataFrame">DataFrame</span></code></p>
+
+
+
+        <p>Report table from <code>standardize_names</code>- a DataFrame with a styled representation for use in notebooks.</p>
+<p>Only the <code>StandardizationReport</code> itself is styled. Operations on it, such as filtering or selecting
+columns, return a plain DataFrame so normal pandas usage is not affected.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>mibisite/standardize.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#mibisite.standardize.StandardizationReport--source--__codelineno-0-33">33</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-24" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-24"></a><span class="k">class</span><span class="w"> </span><span class="nc">StandardizationReport</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+<a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-25" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-25"></a><span class="w">    </span><span class="sd">"""Report table from `standardize_names`- a DataFrame with a styled representation for use in notebooks.</span>
+<a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-26" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-26"></a>
+<a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-27" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-27"></a><span class="sd">    Only the `StandardizationReport` itself is styled. Operations on it, such as filtering or selecting</span>
+<a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-28" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-28"></a><span class="sd">    columns, return a plain DataFrame so normal pandas usage is not affected.</span>
+<a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-29" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-29"></a><span class="sd">    """</span>
+<a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-30" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-30"></a>
+<a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-31" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-31"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_html_</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-32" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-32"></a><span class="w">        </span><span class="sd">"""Return the HTML that a notebook shows for the report i.e the styled table."""</span>
+<a id="mibisite.standardize.StandardizationReport--source--__codelineno-0-33" name="mibisite.standardize.StandardizationReport--source--__codelineno-0-33"></a>        <span class="k">return</span> <span class="n">style_report</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">to_html</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
 
 <div class="doc doc-object doc-function">
 
@@ -3230,19 +3347,20 @@ normalize_name(&ldquo;CH₄&rdquo;)
     <table>
       <thead>
         <tr>
-          <th>Type</th>
+<th>Name</th>          <th>Type</th>
           <th>Description</th>
         </tr>
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td>
-                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+<td><code>StandardizationReport</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="StandardizationReport (mibisite.standardize.StandardizationReport)" href="#mibisite.standardize.StandardizationReport">StandardizationReport</a></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>pd.DataFrame: Report table with one row per input name, columns indicating the
-read in and standardized terms, and finally the status of that row.</p>
+                <p>Report table with one row per input name, columns indicating the
+read in and standardized terms, and finally the status of that row. It is a
+DataFrame that is shown as a styled table in a notebook (see <code>style_report</code>).</p>
               </div>
             </td>
           </tr>
@@ -3265,31 +3383,7 @@ report[&ldquo;status&rdquo;].tolist()
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>mibisite/standardize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-12">12</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-13">13</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-14">14</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-15">15</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-16">16</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-17">17</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-18">18</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-19">19</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-20">20</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-21">21</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-22">22</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-23">23</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-24">24</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-25">25</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-26">26</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-27">27</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-28">28</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-29">29</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-30">30</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-31">31</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-32">32</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-33">33</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-34">34</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-35">35</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-36">36</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-36">36</a></span>
 <span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-37">37</a></span>
 <span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-38">38</a></span>
 <span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-39">39</a></span>
@@ -3319,61 +3413,234 @@ report[&ldquo;status&rdquo;].tolist()
 <span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-63">63</a></span>
 <span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-64">64</a></span>
 <span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-65">65</a></span>
-<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-66">66</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibisite.standardize.standardize_names--source--__codelineno-0-12" name="mibisite.standardize.standardize_names--source--__codelineno-0-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">standardize_names</span><span class="p">(</span><span class="n">names</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">registry</span><span class="p">:</span> <span class="n">Registry</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-13" name="mibisite.standardize.standardize_names--source--__codelineno-0-13"></a><span class="w">    </span><span class="sd">"""Standardize names, such as the column names of a data file, using a registry.</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-14" name="mibisite.standardize.standardize_names--source--__codelineno-0-14"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-15" name="mibisite.standardize.standardize_names--source--__codelineno-0-15"></a><span class="sd">    Each name then gets assigned a status:</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-16" name="mibisite.standardize.standardize_names--source--__codelineno-0-16"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-17" name="mibisite.standardize.standardize_names--source--__codelineno-0-17"></a><span class="sd">    - ``standard``: the name is already the standard name.</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-18" name="mibisite.standardize.standardize_names--source--__codelineno-0-18"></a><span class="sd">    - ``modified``: the name matched a synonym or a spelling variant of a standard name.</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-19" name="mibisite.standardize.standardize_names--source--__codelineno-0-19"></a><span class="sd">    - ``unrecognized``: the name is not in the registry.</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-20" name="mibisite.standardize.standardize_names--source--__codelineno-0-20"></a><span class="sd">    - ``duplicate``: two or more names map to the same standard name. All such duplicates are flagged</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-21" name="mibisite.standardize.standardize_names--source--__codelineno-0-21"></a><span class="sd">      since there is not really any safe way to tell which one was meant.</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-22" name="mibisite.standardize.standardize_names--source--__codelineno-0-22"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-23" name="mibisite.standardize.standardize_names--source--__codelineno-0-23"></a><span class="sd">    Returns:</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-24" name="mibisite.standardize.standardize_names--source--__codelineno-0-24"></a><span class="sd">        pd.DataFrame: Report table with one row per input name, columns indicating the</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-25" name="mibisite.standardize.standardize_names--source--__codelineno-0-25"></a><span class="sd">            read in and standardized terms, and finally the status of that row.</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-26" name="mibisite.standardize.standardize_names--source--__codelineno-0-26"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-27" name="mibisite.standardize.standardize_names--source--__codelineno-0-27"></a><span class="sd">    Example:</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-28" name="mibisite.standardize.standardize_names--source--__codelineno-0-28"></a><span class="sd">        &gt;&gt;&gt; report = standardize_names(["benzene", "CH4", "Sample ID"])</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-29" name="mibisite.standardize.standardize_names--source--__codelineno-0-29"></a><span class="sd">        &gt;&gt;&gt; report["status"].tolist()</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-30" name="mibisite.standardize.standardize_names--source--__codelineno-0-30"></a><span class="sd">        ['standard', 'modified', 'unrecognized']</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-31" name="mibisite.standardize.standardize_names--source--__codelineno-0-31"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-32" name="mibisite.standardize.standardize_names--source--__codelineno-0-32"></a><span class="sd">    """</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-33" name="mibisite.standardize.standardize_names--source--__codelineno-0-33"></a>    <span class="c1"># If no registry is passed, load the default</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-34" name="mibisite.standardize.standardize_names--source--__codelineno-0-34"></a>    <span class="k">if</span> <span class="n">registry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-35" name="mibisite.standardize.standardize_names--source--__codelineno-0-35"></a>        <span class="n">registry</span> <span class="o">=</span> <span class="n">load_registry</span><span class="p">()</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-36" name="mibisite.standardize.standardize_names--source--__codelineno-0-36"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-37" name="mibisite.standardize.standardize_names--source--__codelineno-0-37"></a>    <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-38" name="mibisite.standardize.standardize_names--source--__codelineno-0-38"></a>    <span class="n">entries</span> <span class="o">=</span> <span class="p">[</span><span class="n">registry</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-39" name="mibisite.standardize.standardize_names--source--__codelineno-0-39"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-40" name="mibisite.standardize.standardize_names--source--__codelineno-0-40"></a>    <span class="c1"># Count how many input names map to each standard name.</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-41" name="mibisite.standardize.standardize_names--source--__codelineno-0-41"></a>    <span class="c1"># This is used to identify duplicates</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-42" name="mibisite.standardize.standardize_names--source--__codelineno-0-42"></a>    <span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span> <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-43" name="mibisite.standardize.standardize_names--source--__codelineno-0-43"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-44" name="mibisite.standardize.standardize_names--source--__codelineno-0-44"></a>    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-45" name="mibisite.standardize.standardize_names--source--__codelineno-0-45"></a>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">entries</span><span class="p">):</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-46" name="mibisite.standardize.standardize_names--source--__codelineno-0-46"></a>        <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-47" name="mibisite.standardize.standardize_names--source--__codelineno-0-47"></a>            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"input_name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"unrecognized"</span><span class="p">})</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-48" name="mibisite.standardize.standardize_names--source--__codelineno-0-48"></a>            <span class="k">continue</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-49" name="mibisite.standardize.standardize_names--source--__codelineno-0-49"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-50" name="mibisite.standardize.standardize_names--source--__codelineno-0-50"></a>        <span class="k">if</span> <span class="n">counts</span><span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-51" name="mibisite.standardize.standardize_names--source--__codelineno-0-51"></a>            <span class="n">status</span> <span class="o">=</span> <span class="s2">"duplicate"</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-52" name="mibisite.standardize.standardize_names--source--__codelineno-0-52"></a>        <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-53" name="mibisite.standardize.standardize_names--source--__codelineno-0-53"></a>            <span class="n">status</span> <span class="o">=</span> <span class="s2">"standard"</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-54" name="mibisite.standardize.standardize_names--source--__codelineno-0-54"></a>        <span class="k">else</span><span class="p">:</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-55" name="mibisite.standardize.standardize_names--source--__codelineno-0-55"></a>            <span class="n">status</span> <span class="o">=</span> <span class="s2">"modified"</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-56" name="mibisite.standardize.standardize_names--source--__codelineno-0-56"></a>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-57" name="mibisite.standardize.standardize_names--source--__codelineno-0-57"></a>            <span class="p">{</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-58" name="mibisite.standardize.standardize_names--source--__codelineno-0-58"></a>                <span class="s2">"input_name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-59" name="mibisite.standardize.standardize_names--source--__codelineno-0-59"></a>                <span class="s2">"standard_name"</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-60" name="mibisite.standardize.standardize_names--source--__codelineno-0-60"></a>                <span class="s2">"category"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">category</span><span class="p">),</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-61" name="mibisite.standardize.standardize_names--source--__codelineno-0-61"></a>                <span class="s2">"concept"</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">concept</span><span class="p">,</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-62" name="mibisite.standardize.standardize_names--source--__codelineno-0-62"></a>                <span class="s2">"status"</span><span class="p">:</span> <span class="n">status</span><span class="p">,</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-63" name="mibisite.standardize.standardize_names--source--__codelineno-0-63"></a>            <span class="p">}</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-64" name="mibisite.standardize.standardize_names--source--__codelineno-0-64"></a>        <span class="p">)</span>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-65" name="mibisite.standardize.standardize_names--source--__codelineno-0-65"></a>
-<a id="mibisite.standardize.standardize_names--source--__codelineno-0-66" name="mibisite.standardize.standardize_names--source--__codelineno-0-66"></a>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">REPORT_COLUMNS</span><span class="p">)</span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#mibisite.standardize.standardize_names--source--__codelineno-0-91">91</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibisite.standardize.standardize_names--source--__codelineno-0-36" name="mibisite.standardize.standardize_names--source--__codelineno-0-36"></a><span class="k">def</span><span class="w"> </span><span class="nf">standardize_names</span><span class="p">(</span><span class="n">names</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">registry</span><span class="p">:</span> <span class="n">Registry</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StandardizationReport</span><span class="p">:</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-37" name="mibisite.standardize.standardize_names--source--__codelineno-0-37"></a><span class="w">    </span><span class="sd">"""Standardize names, such as the column names of a data file, using a registry.</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-38" name="mibisite.standardize.standardize_names--source--__codelineno-0-38"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-39" name="mibisite.standardize.standardize_names--source--__codelineno-0-39"></a><span class="sd">    Each name then gets assigned a status:</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-40" name="mibisite.standardize.standardize_names--source--__codelineno-0-40"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-41" name="mibisite.standardize.standardize_names--source--__codelineno-0-41"></a><span class="sd">    - ``standard``: the name is already the standard name.</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-42" name="mibisite.standardize.standardize_names--source--__codelineno-0-42"></a><span class="sd">    - ``modified``: the name matched a synonym or a spelling variant of a standard name.</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-43" name="mibisite.standardize.standardize_names--source--__codelineno-0-43"></a><span class="sd">    - ``unrecognized``: the name is not in the registry.</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-44" name="mibisite.standardize.standardize_names--source--__codelineno-0-44"></a><span class="sd">    - ``duplicate``: two or more names map to the same standard name. All such duplicates are flagged</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-45" name="mibisite.standardize.standardize_names--source--__codelineno-0-45"></a><span class="sd">      since there is not really any safe way to tell which one was meant.</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-46" name="mibisite.standardize.standardize_names--source--__codelineno-0-46"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-47" name="mibisite.standardize.standardize_names--source--__codelineno-0-47"></a><span class="sd">    Returns:</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-48" name="mibisite.standardize.standardize_names--source--__codelineno-0-48"></a><span class="sd">        StandardizationReport: Report table with one row per input name, columns indicating the</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-49" name="mibisite.standardize.standardize_names--source--__codelineno-0-49"></a><span class="sd">            read in and standardized terms, and finally the status of that row. It is a</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-50" name="mibisite.standardize.standardize_names--source--__codelineno-0-50"></a><span class="sd">            DataFrame that is shown as a styled table in a notebook (see `style_report`).</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-51" name="mibisite.standardize.standardize_names--source--__codelineno-0-51"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-52" name="mibisite.standardize.standardize_names--source--__codelineno-0-52"></a><span class="sd">    Example:</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-53" name="mibisite.standardize.standardize_names--source--__codelineno-0-53"></a><span class="sd">        &gt;&gt;&gt; report = standardize_names(["benzene", "CH4", "Sample ID"])</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-54" name="mibisite.standardize.standardize_names--source--__codelineno-0-54"></a><span class="sd">        &gt;&gt;&gt; report["status"].tolist()</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-55" name="mibisite.standardize.standardize_names--source--__codelineno-0-55"></a><span class="sd">        ['standard', 'modified', 'unrecognized']</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-56" name="mibisite.standardize.standardize_names--source--__codelineno-0-56"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-57" name="mibisite.standardize.standardize_names--source--__codelineno-0-57"></a><span class="sd">    """</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-58" name="mibisite.standardize.standardize_names--source--__codelineno-0-58"></a>    <span class="c1"># If no registry is passed, load the default</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-59" name="mibisite.standardize.standardize_names--source--__codelineno-0-59"></a>    <span class="k">if</span> <span class="n">registry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-60" name="mibisite.standardize.standardize_names--source--__codelineno-0-60"></a>        <span class="n">registry</span> <span class="o">=</span> <span class="n">load_registry</span><span class="p">()</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-61" name="mibisite.standardize.standardize_names--source--__codelineno-0-61"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-62" name="mibisite.standardize.standardize_names--source--__codelineno-0-62"></a>    <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-63" name="mibisite.standardize.standardize_names--source--__codelineno-0-63"></a>    <span class="n">entries</span> <span class="o">=</span> <span class="p">[</span><span class="n">registry</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-64" name="mibisite.standardize.standardize_names--source--__codelineno-0-64"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-65" name="mibisite.standardize.standardize_names--source--__codelineno-0-65"></a>    <span class="c1"># Count how many input names map to each standard name.</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-66" name="mibisite.standardize.standardize_names--source--__codelineno-0-66"></a>    <span class="c1"># This is used to identify duplicates</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-67" name="mibisite.standardize.standardize_names--source--__codelineno-0-67"></a>    <span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span> <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-68" name="mibisite.standardize.standardize_names--source--__codelineno-0-68"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-69" name="mibisite.standardize.standardize_names--source--__codelineno-0-69"></a>    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-70" name="mibisite.standardize.standardize_names--source--__codelineno-0-70"></a>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">entries</span><span class="p">):</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-71" name="mibisite.standardize.standardize_names--source--__codelineno-0-71"></a>        <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-72" name="mibisite.standardize.standardize_names--source--__codelineno-0-72"></a>            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"input_name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"unrecognized"</span><span class="p">})</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-73" name="mibisite.standardize.standardize_names--source--__codelineno-0-73"></a>            <span class="k">continue</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-74" name="mibisite.standardize.standardize_names--source--__codelineno-0-74"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-75" name="mibisite.standardize.standardize_names--source--__codelineno-0-75"></a>        <span class="k">if</span> <span class="n">counts</span><span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-76" name="mibisite.standardize.standardize_names--source--__codelineno-0-76"></a>            <span class="n">status</span> <span class="o">=</span> <span class="s2">"duplicate"</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-77" name="mibisite.standardize.standardize_names--source--__codelineno-0-77"></a>        <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-78" name="mibisite.standardize.standardize_names--source--__codelineno-0-78"></a>            <span class="n">status</span> <span class="o">=</span> <span class="s2">"standard"</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-79" name="mibisite.standardize.standardize_names--source--__codelineno-0-79"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-80" name="mibisite.standardize.standardize_names--source--__codelineno-0-80"></a>            <span class="n">status</span> <span class="o">=</span> <span class="s2">"modified"</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-81" name="mibisite.standardize.standardize_names--source--__codelineno-0-81"></a>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-82" name="mibisite.standardize.standardize_names--source--__codelineno-0-82"></a>            <span class="p">{</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-83" name="mibisite.standardize.standardize_names--source--__codelineno-0-83"></a>                <span class="s2">"input_name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-84" name="mibisite.standardize.standardize_names--source--__codelineno-0-84"></a>                <span class="s2">"standard_name"</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-85" name="mibisite.standardize.standardize_names--source--__codelineno-0-85"></a>                <span class="s2">"category"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">category</span><span class="p">),</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-86" name="mibisite.standardize.standardize_names--source--__codelineno-0-86"></a>                <span class="s2">"concept"</span><span class="p">:</span> <span class="n">entry</span><span class="o">.</span><span class="n">concept</span><span class="p">,</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-87" name="mibisite.standardize.standardize_names--source--__codelineno-0-87"></a>                <span class="s2">"status"</span><span class="p">:</span> <span class="n">status</span><span class="p">,</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-88" name="mibisite.standardize.standardize_names--source--__codelineno-0-88"></a>            <span class="p">}</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-89" name="mibisite.standardize.standardize_names--source--__codelineno-0-89"></a>        <span class="p">)</span>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-90" name="mibisite.standardize.standardize_names--source--__codelineno-0-90"></a>
+<a id="mibisite.standardize.standardize_names--source--__codelineno-0-91" name="mibisite.standardize.standardize_names--source--__codelineno-0-91"></a>    <span class="k">return</span> <span class="n">StandardizationReport</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">REPORT_COLUMNS</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="mibisite.standardize.style_report" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">style_report</span><span class="p">(</span><span class="n">report</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Style a report from <code>standardize_names</code> for display in a notebook.</p>
+<p>Rows that may need attention are coloured according to their status. Each formal concept
+links to its page on identifiers.org.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>report</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Report returned by <code>standardize_names</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>Styler</code></td>            <td>
+                  <code><span title="pandas.io.formats.style.Styler">Styler</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The styled report. Shown as a coloured table in a notebook.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>mibisite/standardize.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#mibisite.standardize.style_report--source--__codelineno-0-128">128</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="mibisite.standardize.style_report--source--__codelineno-0-94" name="mibisite.standardize.style_report--source--__codelineno-0-94"></a><span class="k">def</span><span class="w"> </span><span class="nf">style_report</span><span class="p">(</span><span class="n">report</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Styler</span><span class="p">:</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-95" name="mibisite.standardize.style_report--source--__codelineno-0-95"></a><span class="w">    </span><span class="sd">"""Style a report from `standardize_names` for display in a notebook.</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-96" name="mibisite.standardize.style_report--source--__codelineno-0-96"></a>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-97" name="mibisite.standardize.style_report--source--__codelineno-0-97"></a><span class="sd">    Rows that may need attention are coloured according to their status. Each formal concept</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-98" name="mibisite.standardize.style_report--source--__codelineno-0-98"></a><span class="sd">    links to its page on identifiers.org.</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-99" name="mibisite.standardize.style_report--source--__codelineno-0-99"></a>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-100" name="mibisite.standardize.style_report--source--__codelineno-0-100"></a><span class="sd">    Args:</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-101" name="mibisite.standardize.style_report--source--__codelineno-0-101"></a><span class="sd">        report (pd.DataFrame): Report returned by `standardize_names`.</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-102" name="mibisite.standardize.style_report--source--__codelineno-0-102"></a>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-103" name="mibisite.standardize.style_report--source--__codelineno-0-103"></a><span class="sd">    Returns:</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-104" name="mibisite.standardize.style_report--source--__codelineno-0-104"></a><span class="sd">        Styler: The styled report. Shown as a coloured table in a notebook.</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-105" name="mibisite.standardize.style_report--source--__codelineno-0-105"></a>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-106" name="mibisite.standardize.style_report--source--__codelineno-0-106"></a><span class="sd">    """</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-107" name="mibisite.standardize.style_report--source--__codelineno-0-107"></a>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-108" name="mibisite.standardize.style_report--source--__codelineno-0-108"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">row_style</span><span class="p">(</span><span class="n">row</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-109" name="mibisite.standardize.style_report--source--__codelineno-0-109"></a>        <span class="n">colour</span> <span class="o">=</span> <span class="n">STATUS_COLOURS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"status"</span><span class="p">])</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-110" name="mibisite.standardize.style_report--source--__codelineno-0-110"></a>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-111" name="mibisite.standardize.style_report--source--__codelineno-0-111"></a>        <span class="n">style</span> <span class="o">=</span> <span class="s2">""</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-112" name="mibisite.standardize.style_report--source--__codelineno-0-112"></a>        <span class="k">if</span> <span class="n">colour</span><span class="p">:</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-113" name="mibisite.standardize.style_report--source--__codelineno-0-113"></a>            <span class="n">style</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"background-color: </span><span class="si">{</span><span class="n">colour</span><span class="si">}</span><span class="s2">; color: black"</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-114" name="mibisite.standardize.style_report--source--__codelineno-0-114"></a>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-115" name="mibisite.standardize.style_report--source--__codelineno-0-115"></a>        <span class="c1"># Give every cell in the row the same style</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-116" name="mibisite.standardize.style_report--source--__codelineno-0-116"></a>        <span class="k">return</span> <span class="p">[</span><span class="n">style</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-117" name="mibisite.standardize.style_report--source--__codelineno-0-117"></a>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-118" name="mibisite.standardize.style_report--source--__codelineno-0-118"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">concept_link</span><span class="p">(</span><span class="n">concept</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-119" name="mibisite.standardize.style_report--source--__codelineno-0-119"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s1">'&lt;a href="</span><span class="si">{</span><span class="n">IDENTIFIERS_ORG</span><span class="si">}{</span><span class="n">concept</span><span class="si">}</span><span class="s1">"&gt;</span><span class="si">{</span><span class="n">concept</span><span class="si">}</span><span class="s1">&lt;/a&gt;'</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-120" name="mibisite.standardize.style_report--source--__codelineno-0-120"></a>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-121" name="mibisite.standardize.style_report--source--__codelineno-0-121"></a>    <span class="k">return</span> <span class="p">(</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-122" name="mibisite.standardize.style_report--source--__codelineno-0-122"></a>        <span class="c1"># Apply the status styling to every row</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-123" name="mibisite.standardize.style_report--source--__codelineno-0-123"></a>        <span class="n">report</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">row_style</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-124" name="mibisite.standardize.style_report--source--__codelineno-0-124"></a>        <span class="c1"># Escape any problematic (html-like) characters from all cell values</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-125" name="mibisite.standardize.style_report--source--__codelineno-0-125"></a>        <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">na_rep</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">escape</span><span class="o">=</span><span class="s2">"html"</span><span class="p">)</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-126" name="mibisite.standardize.style_report--source--__codelineno-0-126"></a>        <span class="c1"># Escape must happen before passing to concept_link so the link itself is unharmed...</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-127" name="mibisite.standardize.style_report--source--__codelineno-0-127"></a>        <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">concept_link</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"concept"</span><span class="p">],</span> <span class="n">na_rep</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">escape</span><span class="o">=</span><span class="s2">"html"</span><span class="p">)</span>
+<a id="mibisite.standardize.style_report--source--__codelineno-0-128" name="mibisite.standardize.style_report--source--__codelineno-0-128"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
