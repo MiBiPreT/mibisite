@@ -15,9 +15,9 @@ IDENTIFIERS_ORG = "https://identifiers.org/"
 
 # Background colours of report rows by status. Rows with status "standard" are not coloured.
 STATUS_COLOURS = {
-    "modified": "#dbeafe",     # light blue
-    "unrecognized": "#fef3c7", # light amber
-    "duplicate": "#fee2e2",    # light red
+    "modified": "#dbeafe",  # light blue
+    "unrecognized": "#fef3c7",  # light amber
+    "duplicate": "#fee2e2",  # light red
 }
 
 
