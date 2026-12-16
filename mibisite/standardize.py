@@ -7,6 +7,7 @@ from pandas.io.formats.style import Styler
 from mibisite.chem_registry import Registry
 from mibisite.chem_registry import load_registry
 
+# Column order in the StandardizationReport table
 REPORT_COLUMNS = ["input_name", "standard_name", "category", "concept", "status"]
 
 # Resolves identifiers such as CHEBI:16716 or wikidata:Q419882 to their page in the database they come from
@@ -14,13 +15,25 @@ IDENTIFIERS_ORG = "https://identifiers.org/"
 
 # Background colours of report rows by status. Rows with status "standard" are not coloured.
 STATUS_COLOURS = {
-    "modified": "#dbeafe",  # light blue
-    "unrecognized": "#fef3c7",  # light amber
-    "duplicate": "#fee2e2",  # light red
+    "modified": "#dbeafe",     # light blue
+    "unrecognized": "#fef3c7", # light amber
+    "duplicate": "#fee2e2",    # light red
 }
 
 
-def standardize_names(names: Iterable[str], registry: Registry | None = None) -> pd.DataFrame:
+class StandardizationReport(pd.DataFrame):
+    """Report table from `standardize_names`- a DataFrame with a styled representation for use in notebooks.
+
+    Only the `StandardizationReport` itself is styled. Operations on it, such as filtering or selecting
+    columns, return a plain DataFrame so normal pandas usage is not affected.
+    """
+
+    def _repr_html_(self) -> str:
+        """Return the HTML that a notebook shows for the report i.e the styled table."""
+        return style_report(self).to_html()
+
+
+def standardize_names(names: Iterable[str], registry: Registry | None = None) -> StandardizationReport:
     """Standardize names, such as the column names of a data file, using a registry.
 
     Each name then gets assigned a status:
@@ -32,8 +45,9 @@ def standardize_names(names: Iterable[str], registry: Registry | None = None) ->
       since there is not really any safe way to tell which one was meant.
 
     Returns:
-        pd.DataFrame: Report table with one row per input name, columns indicating the
-            read in and standardized terms, and finally the status of that row.
+        StandardizationReport: Report table with one row per input name, columns indicating the
+            read in and standardized terms, and finally the status of that row. It is a
+            DataFrame that is shown as a styled table in a notebook (see `style_report`).
 
     Example:
         >>> report = standardize_names(["benzene", "CH4", "Sample ID"])
@@ -74,7 +88,7 @@ def standardize_names(names: Iterable[str], registry: Registry | None = None) ->
             }
         )
 
-    return pd.DataFrame(rows, columns=REPORT_COLUMNS)
+    return StandardizationReport(rows, columns=REPORT_COLUMNS)
 
 
 def style_report(report: pd.DataFrame) -> Styler:
