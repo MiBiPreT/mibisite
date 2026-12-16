@@ -6,6 +6,8 @@
 #   concept      formal identifier linking the chemical to a chemical database,
 #                e.g. CHEBI:16716 (required).
 #   synonyms     list of other names used in data files (optional).
+#   members      for a group of chemicals such as BTEX: list of the standard
+#                names of the entries in the group (optional).
 #
 # Matching ignores case, spaces, underscores and dashes. A name or synonym
 # therefore must not normalize to the same as that of any other name or
@@ -26,3 +28,21 @@ entries:
     category: geochemical
     concept: CHEBI:17632
     synonyms: [NO3]
+
+  - name: toluene
+    category: contaminant
+    concept: CHEBI:17578
+
+  - name: ethylbenzene
+    category: contaminant
+    concept: CHEBI:16101
+
+  - name: xylene
+    category: contaminant
+    concept: CHEBI:27338
+    synonyms: [xylenes]
+
+  - name: btex
+    category: contaminant
+    concept: wikidata:Q419882
+    members: [benzene, toluene, ethylbenzene, xylene]

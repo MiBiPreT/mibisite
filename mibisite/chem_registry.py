@@ -33,6 +33,8 @@ class ChemEntry:
         concept (str): Formal identifier linking the entry to a chemical database such as ChEBI,
             e.g. ``CHEBI:16716``.
         synonyms (tuple[str, ...]): Other names that refer to this chemical in data files.
+        members (tuple[str, ...]): For a group of chemicals such as BTEX, the standard names of the
+            entries in the group. Empty for a single chemical.
 
     """
 
@@ -40,6 +42,7 @@ class ChemEntry:
     category: Category
     concept: str
     synonyms: tuple[str, ...] = ()
+    members: tuple[str, ...] = ()
 
 
 class RegistryError(ValueError):
@@ -64,12 +67,14 @@ class Registry:
         """Build the registry and its lookup index.
 
         Raises:
-            RegistryError: If names are duplicated or name/synonym collision after normalization.
+            RegistryError: If names are duplicated, names/synonyms collide after normalization,
+                or a group has a member that is not the standard name of an entry.
 
         """
         self._index: dict[str, ChemEntry] = {}  # normalized name or synonym -> entry
         names: set[str] = set()
         spelling_of_key: dict[str, str] = {}  # normalized key -> spelling as written, for error messages
+        groups: list[ChemEntry] = []
         problems = []
 
         for entry in entries:
@@ -77,6 +82,8 @@ class Registry:
                 problems.append(f"duplicate name {entry.name!r}")
                 continue
             names.add(entry.name)
+            if entry.members:
+                groups.append(entry)
 
             # Loop through all spellings of this particular entry
             # i.e. the standard name + all its listed synonyms
@@ -92,6 +99,12 @@ class Registry:
                 else:
                     self._index[key] = entry
                     spelling_of_key[key] = spelling
+
+        # Members can be defined after their group, so check them once all names are known
+        for group in groups:
+            for member in group.members:
+                if member not in names:
+                    problems.append(f"{member!r} (member of {group.name!r}) is not the standard name of an entry")
 
         if problems:
             raise RegistryError(source, problems)
@@ -120,7 +133,8 @@ def load_registry(path: str | Path | None = None) -> Registry:
         Registry: The loaded registry.
 
     Raises:
-        RegistryError: If the file does not have the expected structure, or names and synonyms collide.
+        RegistryError: If the file does not have the expected structure, names and synonyms collide,
+            or a group has an unknown member.
         FileNotFoundError: If `path` does not exist.
 
     Example:
@@ -151,12 +165,12 @@ def raw_entry_to_chem_entry(raw_entry: dict, source: str) -> ChemEntry:
     The item's keys are passed to ChemEntry's constructor as arguments,
     so unknown or missing fields raise a TypeError.
     """
-    synonyms = raw_entry.get("synonyms", [])
-    if not isinstance(synonyms, list):
-        # Without this check e.g. "synonyms: CH4" would silently become the synonyms "C", "H" and "4".
-        raise RegistryError(source, [f"{raw_entry.get('name')!r}: synonyms must be a list, e.g. [CH4]"])
-
     fields = dict(raw_entry)
     fields["category"] = Category(raw_entry["category"])
-    fields["synonyms"] = tuple(synonyms)
+    for key in ("synonyms", "members"):
+        values = raw_entry.get(key, [])
+        if not isinstance(values, list):
+            # Without this check e.g. "synonyms: CH4" would silently become the synonyms "C", "H" and "4".
+            raise RegistryError(source, [f"{raw_entry.get('name')!r}: {key} must be a list, e.g. [a, b]"])
+        fields[key] = tuple(values)
     return ChemEntry(**fields)
