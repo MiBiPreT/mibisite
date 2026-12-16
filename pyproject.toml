@@ -29,6 +29,7 @@ dependencies = [
     "geopandas",
     "shapely",
     "contextily",
+    "pyyaml",
 ]
 
 description = "Python package to generate a Mibipret Site object, the first step and central data structure in a Mibipret workflow"
@@ -76,6 +77,9 @@ doc = [
 [project.urls]
 Repository = "https://github.com/MiBiPreT/mibisite"
 Issues = "https://github.com/MiBiPreT/mibisite/issues"
+
+[tool.setuptools.package-data]
+mibisite = ["data/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

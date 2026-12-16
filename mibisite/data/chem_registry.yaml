@@ -1,0 +1,28 @@
+# Registry of contaminants and other chemicals measured in samples.
+#
+# Fields:
+#   name         standard name (required).
+#   category     geochemical, contaminant or metabolite (required).
+#   concept      formal identifier linking the chemical to a chemical database,
+#                e.g. CHEBI:16716 (required).
+#   synonyms     list of other names used in data files (optional).
+#
+# Matching ignores case, spaces, underscores and dashes. A name or synonym
+# therefore must not normalize to the same as that of any other name or
+# synonym in this file, including within the same entry.
+
+entries:
+  - name: benzene
+    category: contaminant
+    concept: CHEBI:16716
+    synonyms: [benzol, C6H6]
+
+  - name: methane
+    category: geochemical
+    concept: CHEBI:16183
+    synonyms: [CH4]
+
+  - name: nitrate
+    category: geochemical
+    concept: CHEBI:17632
+    synonyms: [NO3]

@@ -2,6 +2,7 @@
 
 import logging
 from mibisite.mibisite import Mibisite
+from mibisite.chem_registry import load_registry
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
 
