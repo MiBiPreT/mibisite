@@ -5,7 +5,6 @@ and formal identifiers.
 """
 
 from collections.abc import Iterable
-from collections.abc import Iterator
 from dataclasses import dataclass
 from enum import StrEnum
 from importlib.resources import files
@@ -68,7 +67,6 @@ class Registry:
             RegistryError: If names are duplicated or name/synonym collision after normalization.
 
         """
-        self._entries: list[ChemEntry] = []
         self._index: dict[str, ChemEntry] = {}  # normalized name or synonym -> entry
         names: set[str] = set()
         spelling_of_key: dict[str, str] = {}  # normalized key -> spelling as written, for error messages
@@ -79,7 +77,6 @@ class Registry:
                 problems.append(f"duplicate name {entry.name!r}")
                 continue
             names.add(entry.name)
-            self._entries.append(entry)
 
             # Loop through all spellings of this particular entry
             # i.e. the standard name + all its listed synonyms
@@ -110,14 +107,6 @@ class Registry:
 
         """
         return self._index.get(normalize_name(name))
-
-    def __iter__(self) -> Iterator[ChemEntry]:
-        """Iterate over the entries in registry order."""
-        return iter(self._entries)
-
-    def __len__(self) -> int:
-        """Return the number of entries."""
-        return len(self._entries)
 
 
 def load_registry(path: str | Path | None = None) -> Registry:
